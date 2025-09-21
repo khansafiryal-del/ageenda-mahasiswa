@@ -1,0 +1,118 @@
+/* Reset dasar */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 20px;
+    background: linear-gradient(135deg, #d8e6ff, #e8ddff);
+    color: #333;
+}
+
+/* Semua teks center & bold */
+body, h1, h2, h3, h4, h5, h6, p, td, th, li, a, label, input, button {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Judul utama */
+h1 {
+    color: #4a3f96;
+}
+
+/* Navigasi */
+nav {
+    text-align: center;
+    margin-bottom: 20px;
+}
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #4a90e2;
+    transition: color 0.3s;
+}
+nav a:hover {
+    color: #7e57c2;
+}
+
+/* Kontainer konten */
+h2, h3 {
+    color: #4a3f96;
+    margin-top: 20px;
+}
+
+/* Tabel */
+table {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 20px auto;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+th {
+    background-color: #7e57c2;
+    color: #fff;
+}
+tr:nth-child(even) {
+    background-color: #f3f0ff;
+}
+tr:hover {
+    background-color: #e1d7ff;
+}
+
+/* Form */
+form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+form p {
+    margin: 12px 0;
+}
+input, button {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+    width: 100%;
+    box-sizing: border-box;
+}
+button {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: block;
+    margin: 10px auto;
+    width: 50%;
+}
+button:hover {
+    background: #7e57c2;
+}
+
+/* Alert tugas */
+.alert {
+    color: #d32f2f;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Link aksi di tabel */
+.table-action {
+    text-align: center;
+}
+.table-action a {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #4a90e2;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+.table-action a:hover {
+    background: #7e57c2;
+}

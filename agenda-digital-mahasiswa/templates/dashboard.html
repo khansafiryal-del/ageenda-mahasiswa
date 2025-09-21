@@ -1,0 +1,76 @@
+{% extends "base.html" %} 
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3>Jadwal Hari Ini</h3>
+    {% if jadwal_hari_ini %}
+    <table class="table table-bordered table-striped mt-2">
+        <thead class="table-primary">
+            <tr>
+                <th>Mata Kuliah</th>
+                <th>Jam</th>
+                <th>Ruangan</th>
+                <th>Dosen</th>
+                <th>SKS</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for j in jadwal_hari_ini %}
+            <tr>
+                <td>{{ j.matkul }}</td>
+                <td>{{ j.jam }}</td>
+                <td>{{ j.ruangan }}</td>
+                <td>{{ j.dosen }}</td>
+                <td>{{ j.sks }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p><b>Total SKS Hari Ini:</b> {{ total_sks_hari_ini }} SKS</p>
+    {% else %}
+    <p>Tidak ada jadwal kuliah hari ini.</p>
+    {% endif %}
+
+    {% if tugas_segera %}
+    <div class="alert alert-danger mt-4" role="alert">
+        <h5 class="alert-heading">⚠️ PERINGATAN DEADLINE TUGAS!</h5>
+        <p class="mb-1">Batas waktu pengerjaan tugas-tugas berikut akan selesai dalam waktu sangat dekat! <strong>Prioritaskan penyelesaiannya!</strong></p>
+        <ul class="mb-0">
+        {% for tugas in tugas_segera %}
+            <li>
+                <strong>{{ tugas.nama }}</strong> (Mata Kuliah: {{ tugas.matkul }}) - Batas Waktu:
+                <span class="font-weight-bold text-danger">{{ tugas.deadline | datetimeformat }}</span>
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <h3 class="mt-4">Tugas Belum Selesai</h3>
+    {% if tugas_belum %}
+    <table class="table table-bordered table-striped mt-2">
+        <thead class="table-primary">
+            <tr>
+                <th>Nama</th>
+                <th>Mata Kuliah</th>
+                <th>Deadline</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for tugas in tugas_belum %}
+            <tr>
+                <td>{{ tugas.nama }}</td>
+                <td>{{ tugas.matkul }}</td>
+                <td>{{ tugas.deadline | datetimeformat }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p><b>Total Tugas Belum Selesai:</b> {{ total_tugas_belum }}</p>
+    {% else %}
+    <p>Tidak ada tugas yang belum selesai.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

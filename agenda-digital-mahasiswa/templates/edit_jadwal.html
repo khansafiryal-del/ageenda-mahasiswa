@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-4">Edit Jadwal: {{ data.matkul }} (Index: {{ index }})</h3>
+
+    <div class="p-4 rounded shadow bg-white mb-4">
+        <form method="post" action="{{ url_for('edit_jadwal', index=index) }}">
+            <div class="row mb-3 g-3">
+                <div class="col-md-4">
+                    <label class="form-label form-label-sm"><strong>Mata Kuliah:</strong></label>
+                    <input type="text" name="matkul" class="form-control form-control-sm" value="{{ data.matkul }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label form-label-sm"><strong>Dosen:</strong></label>
+                    <input type="text" name="dosen" class="form-control form-control-sm" value="{{ data.dosen }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label form-label-sm"><strong>SKS:</strong></label>
+                    <input type="number" name="sks" class="form-control form-control-sm" value="{{ data.sks }}" required>
+                </div>
+            </div>
+
+            <div class="row mb-3 g-3">
+                <div class="col-md-4">
+                    <label class="form-label form-label-sm"><strong>Hari:</strong></label>
+                    <input type="text" name="hari" placeholder="Senin, Selasa..." class="form-control form-control-sm" value="{{ data.hari }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label form-label-sm"><strong>Jam:</strong></label>
+                    <input type="text" name="jam" placeholder="08:00-09:40" class="form-control form-control-sm" value="{{ data.jam }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label form-label-sm"><strong>Ruangan:</strong></label>
+                    <input type="text" name="ruangan" class="form-control form-control-sm" value="{{ data.ruangan }}" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-sm mt-2">Simpan Perubahan</button>
+            <a href="{{ url_for('jadwal') }}" class="btn btn-secondary btn-sm mt-2">Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

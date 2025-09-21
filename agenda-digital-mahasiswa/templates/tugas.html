@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+<h3 class="mb-4">Tambah Tugas Baru</h3>
+
+<div class="p-4 rounded shadow bg-light mb-4">
+    <form method="post">
+        <div class="row mb-3 g-3">
+            <div class="col-md-4">
+                <label class="form-label form-label-sm"><strong>Nama Tugas:</strong></label>
+                <input type="text" name="nama" class="form-control form-control-sm" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label form-label-sm"><strong>Mata Kuliah:</strong></label>
+                <input type="text" name="matkul" class="form-control form-control-sm" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label form-label-sm"><strong>Deadline:</strong></label>
+                <input type="datetime-local" name="deadline" class="form-control form-control-sm" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success btn-sm mt-2">Simpan Tugas</button>
+    </form>
+</div>
+
+<hr>
+
+<h3 class="mt-4 text-danger">Tugas Belum Selesai ({{ tugas_belum | length }})</h3>
+{% if tugas_belum %}
+<table class="table table-bordered table-striped table-sm mt-2">
+    <thead class="table-danger">
+        <tr>
+            <th>No.</th>
+            <th>Nama Tugas</th>
+            <th>Mata Kuliah</th>
+            <th>Deadline</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for t in tugas_belum %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ t.nama }}</td>
+            <td>{{ t.matkul }}</td>
+            <td>{{ t.deadline | datetimeformat }}</td>
+            <td>
+                <a href="{{ url_for('tugas_selesai_action', index=loop.index0) }}" class="btn btn-sm btn-success">Selesai</a>
+                <a href="{{ url_for('edit_tugas', index=loop.index0) }}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{{ url_for('hapus_tugas', index=loop.index0) }}" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus tugas ini?')">Hapus</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>🎉 Tidak ada tugas yang tertunda!</p>
+{% endif %}
+
+<hr class="mt-5">
+
+<h3 class="mt-4 text-success">Tugas Selesai ({{ tugas_selesai | length }})</h3>
+{% if tugas_selesai %}
+<table class="table table-bordered table-striped table-sm mt-2">
+    <thead class="table-success">
+        <tr>
+            <th>No.</th>
+            <th>Nama Tugas</th>
+            <th>Mata Kuliah</th>
+            <th>Deadline</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for t in tugas_selesai %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ t.nama }}</td>
+            <td>{{ t.matkul }}</td>
+            <td>{{ t.deadline | datetimeformat }}</td>
+            <td>
+                </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+</div>
+{% endblock %}

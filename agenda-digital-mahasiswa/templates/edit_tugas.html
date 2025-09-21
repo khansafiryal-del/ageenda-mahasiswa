@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Tugas</h2>
+
+    <form method="POST" class="p-4 rounded shadow bg-white">
+        <div class="mb-3">
+            <label class="form-label"><strong>Nama Tugas:</strong></label>
+            <input type="text" name="nama" value="{{ data.nama }}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><strong>Mata Kuliah:</strong></label>
+            <input type="text" name="matkul" value="{{ data.matkul }}" class="form-control" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label"><strong>Deadline:</strong></label>
+            <input type="datetime-local" name="deadline" value="{{ data.deadline }}" class="form-control">
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary px-4">Simpan Perubahan</button>
+            <a href="{{ url_for('tugas') }}" class="btn btn-secondary px-4">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

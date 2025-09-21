@@ -1,0 +1,20 @@
+[
+    {
+        "nama": "Membuat DDL & DML Database Akademik",
+        "matkul": "Pemrograman SQL",
+        "deadline": "2025-09-21T00:44",
+        "status": true
+    },
+    {
+        "nama": "Membuat database perpustakaan",
+        "matkul": "Pemrograman SQL",
+        "deadline": "2025-09-22T00:45",
+        "status": false
+    },
+    {
+        "nama": "Membuat Rangkuman",
+        "matkul": "TKTI",
+        "deadline": "2025-09-25T00:45",
+        "status": false
+    }
+]
